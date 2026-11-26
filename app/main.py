@@ -2,6 +2,7 @@
 
 from fastapi import Depends, FastAPI, HTTPException
 from fastapi.responses import HTMLResponse
+from fastapi.staticfiles import StaticFiles
 from sqlmodel import Session, SQLModel, create_engine, select
 
 from app.models import (
@@ -18,6 +19,7 @@ from app.services import GovernanceService, TagService, TaskService
 
 engine = create_engine("sqlite:///demo.db", echo=False)
 app = FastAPI(title="agentflow-demo", version="0.2.0")
+app.mount("/static", StaticFiles(directory="app/static"), name="static")
 
 
 def get_db():
