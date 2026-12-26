@@ -55,3 +55,17 @@ drafted-by: gap loop (claude-opus-5-5, from untrusted evidence)
 **Ref:** gap:48 rev:bf7c81e2c7804a359565d30c8f60a6e7
 source: gap 48
 drafted-by: gap loop (claude-opus-5-5, from untrusted evidence)
+
+## R5 — Show HN: Software-factory, a Claude agent line where code decides what is done — reject
+
+**Artifact:** Show HN: Software-factory, a Claude agent line where code decides what is done — https://news.ycombinator.com/item?id=51053628
+**Question:** does it enhance 10_agentflow-demo?
+**What it does:** [inference] Software-factory is a Claude Agent SDK pipeline (planner, per-feature worktree builders, read-only inspector, code gate). It largely duplicates agent orchestration already covered by 20_agentflow and hermes_debt_dispatch, and it adds an external API-billed agent service.
+**Evidence:** stored snapshot SHA-256 3c08918efe8e80fd0b2588fbe24cbe61cde93871eb5195fc541e4ac94c88c78c; runtime capability [unmeasured].
+**Verdict:** reject
+**Justification:** [inference] The claimed gap is a deterministic, non-agent completion gate: read the diff, run tests gate_runs times, and flag a lowered bar such as added skipped tests. A separate read-only inspector verdict and a command guard with an audit log are also claimed. Existing capabilities overlap: hermes_debt_dispatch already dispatches work to a Claude Code agent with fix/test/commit, ledger idempotency, cost ceilings and dirty-repo safeguards. 20_agentflow and the workflow backlog-to-task queue cover orchestration and task gating. Adopting the tool would add a second orchestrator, a Node CLI dependency and API spend, and the guard is not a security boundary. The evidence is a truncated README, with no demonstrated fit for a single-operator local-first setup. The one possibly novel idea is the lowered-bar diff check. It could be noted for 20_agentflow's gate rather than adopted here in 10_agentflow-demo.
+**Cost if adopted:** n/a
+**Revisit-if:** —
+**Ref:** gap:197 rev:37ee5a917d024cc3b177841c4cd9d2b4
+source: gap 197
+drafted-by: gap loop (claude-opus-5-5, from untrusted evidence)
